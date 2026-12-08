@@ -219,7 +219,7 @@ export default function WeddingPage() {
         </nav>
 
         {/* Wedding invitation */}
-        <header className="hero" id="home" tabIndex={-1}>
+        <header className="hero" id="home" tabIndex={-1} style={{backgroundImage: `url('${basePath}${wedding.backgroundImage}')`}}>
           {wedding.backgroundImage && (
             <div className="hero-bg" aria-hidden="true">
               <Image
