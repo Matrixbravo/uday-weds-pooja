@@ -39,7 +39,7 @@ function FloralDecoration({ side }: { side: string }) {
         </g>
       ))}
 
-      {[ [64, 25], [102, 153], [45, 240] ].map(
+      {[[64, 25], [102, 153], [45, 240]].map(
         ([x, y], i) => (
           <g key={i} transform={`translate(${x} ${y})`}>
             <ellipse rx="7" ry="18" />
@@ -220,6 +220,20 @@ export default function WeddingPage() {
 
         {/* Wedding invitation */}
         <header className="hero" id="home" tabIndex={-1}>
+          {wedding.backgroundImage && (
+            <div className="hero-bg" aria-hidden="true">
+              <Image
+                src={`${basePath}${wedding.backgroundImage}`}
+                alt=""
+                fill
+                priority
+                unoptimized
+                className="hero-bg-image"
+              />
+              <div className="hero-bg-overlay" />
+            </div>
+          )}
+
           <FloralDecoration side="left" />
           <FloralDecoration side="right" />
 
@@ -353,10 +367,10 @@ export default function WeddingPage() {
           {wedding.events.some(
             (event) => !event.date || !event.time || !event.venue
           ) && (
-            <p className="small-note">
-              ✧ Formal event details to follow ✧
-            </p>
-          )}
+              <p className="small-note">
+                ✧ Formal event details to follow ✧
+              </p>
+            )}
         </section>
 
         {/* Photo Gallery */}
@@ -368,27 +382,27 @@ export default function WeddingPage() {
           <div className="gallery-grid">
             {wedding.photos.length > 0
               ? wedding.photos.map((photo, index) => (
-                  <button
-                    className="photo-frame"
-                    key={photo}
-                    onClick={() => openPhoto(photo)}
-                  >
-                    <Image
-                      src={`${basePath}${photo}`}
-                      alt={`Uday and Pooja — Memory ${index + 1}`}
-                      width={600}
-                      height={800}
-                      unoptimized
-                    />
-                  </button>
-                ))
+                <button
+                  className="photo-frame"
+                  key={photo}
+                  onClick={() => openPhoto(photo)}
+                >
+                  <Image
+                    src={`${basePath}${photo}`}
+                    alt={`Uday and Pooja — Memory ${index + 1}`}
+                    width={600}
+                    height={800}
+                    unoptimized
+                  />
+                </button>
+              ))
               : ["Where it all began", "Beautiful moments", "Together forever"]
-                  .map((text, index) => (
-                    <div className="photo-frame placeholder" key={text}>
-                      <span>{["♡", "❦", "∞"][index]}</span>
-                      <p>{text}</p>
-                    </div>
-                  ))}
+                .map((text, index) => (
+                  <div className="photo-frame placeholder" key={text}>
+                    <span>{["♡", "❦", "∞"][index]}</span>
+                    <p>{text}</p>
+                  </div>
+                ))}
           </div>
         </section>
 

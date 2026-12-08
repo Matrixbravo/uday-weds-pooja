@@ -1,20 +1,15 @@
-
 export const weddingConfig = {
   groom: "Uday",
   bride: "Pooja",
 
-  // Example: 2027-02-20T19:00:00+05:30
   weddingDate: "",
-
   hashtag: "#UdayWedsPooja",
-
-  // Country code + mobile number, without +
   whatsappNumber: "",
-
-  // Enable after adding the MP3 file
   music: "",
 
-  photos: [] as string[],
+  backgroundImage: "/images/couple-bg.jpg",
+
+  photos: [],
 
   venue: {
     name: "",
